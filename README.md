@@ -5,7 +5,7 @@
 <h2 align="center"><a href="https://amica.arbius.ai">Amica: Your friendly personal AI</a></h2>
 
 
-<h5 align="center"> If you like our project, please give us a star ⭐ on GitHub.</h2>
+<h5 align="center"> If you like our project, please give us a star ⭐ on GitHub.</h5>
 
 
 <h5 align="center">
@@ -18,7 +18,13 @@
 
 </h5>
 
-Amica allows you to converse with highly customizable 3D characters that can communicate via natural voice chat and vision, with an emotion engine that allows Amica to express feelings and more. Customize her any way you want with any AI technology.
+## About this fork
+
+**eliza-amica** is a fork of [Amica](https://github.com/semperai/amica), a browser app for talking to 3D characters through voice, text and vision. The hosted demo, release video, badges and contributor list refer to upstream Amica.
+
+To explore this checkout, start with the [configuration defaults](src/utils/config.ts). The app lets you choose chat, speech recognition and voice synthesis independently. For development, the [external API module](src/features/externalAPI/externalAPI.ts) handles configuration, user input and chat logs through `/api/dataHandler`.
+
+## Upstream demo and releases
 
 [Try Amica here on mobile, tablet or desktop](https://amica.arbius.ai)
 
@@ -26,7 +32,7 @@ Amica allows you to converse with highly customizable 3D characters that can com
 
 <p align="center"><a href="https://github.com/flukexp/llama-piper-go/releases/download/v1.0.0/llama-piper-window.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows%20-green?style=for-the-badge&logo=windows" /></a>
 
-We just released Amica 1.2 with lots of new features. [Docs](https://docs.heyamica.com/) will be further updated soon, **watch the video to learn about what Amica 1.2 offers:**
+The following video covers Amica 1.2. See the [upstream documentation](https://docs.heyamica.com/) for setup instructions.
 
 [![Video Title](https://img.youtube.com/vi/3zCN2IlxHrU/0.jpg)](https://www.youtube.com/watch?v=3zCN2IlxHrU)
 
@@ -72,7 +78,8 @@ The various features of Amica mainly use and support the following technologies:
 To run this project locally, clone or download the repository.
 
 ```bash
-git clone git@github.com:semperai/amica.git
+git clone https://github.com/0xfunboy/eliza-amica.git
+cd eliza-amica
 ```
 
 Install the required packages.
@@ -93,18 +100,18 @@ Once started, please visit the following URL to confirm that it is working prope
 
 ### 📝 Configuration
 
-Most of the configuration is done in the `.env.local` file. Reference the `config.ts` file for the available options.
+Create `.env.local` in the repository root. Set `NEXT_PUBLIC_DEVELOPMENT_BASE_URL=http://localhost:3000` for the local server, or adjust the URL to match your port. The [defaults](src/utils/config.ts) select browser Whisper for speech recognition and Piper for speech synthesis.
 
 #### OpenRouter Configuration
 
-To use OpenRouter as a chat backend, set the following environment variables in your `.env.local` file:
+For local development, set the following variables in `.env.local`. Values prefixed with `NEXT_PUBLIC_` are visible to the browser. Keep private credentials out of shared builds.
 
 - `NEXT_PUBLIC_OPENROUTER_APIKEY`: Your OpenRouter API key (required)
 - `NEXT_PUBLIC_OPENROUTER_URL`: Custom OpenRouter API URL (optional, defaults to https://openrouter.ai/api/v1)
 - `NEXT_PUBLIC_OPENROUTER_MODEL`: Default OpenRouter model (optional, defaults to openai/gpt-3.5-turbo)
 
 ```bash
-amica
+eliza-amica
 ├── .env.local
 ├── src
 │   ├── utils
